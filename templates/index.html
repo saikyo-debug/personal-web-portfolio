@@ -5,9 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ p.name }} | {{ p.role }}</title>
   <meta name="description" content="{{ p.tagline }}">
+  <meta name="theme-color" content="#0B1220">
+  <meta property="og:title" content="{{ p.name }} | {{ p.role }}">
+  <meta property="og:description" content="{{ p.tagline }}">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1220'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='%235EEAD4'%3E{{ p.name[0] }}%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
   <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -17,82 +21,158 @@
   {% for e in entries %}
   <li class="reveal">
     <p class="when">{{ e.period }}</p>
-    <h3>{{ e.title }}, <span>{{ e.org }}</span></h3>
+    <h3>{{ e.title }}</h3>
+    <p class="org">{{ e.org }}</p>
     {% if e.points %}<ul>{% for pt in e.points %}<li>{{ pt }}</li>{% endfor %}</ul>{% endif %}
   </li>
   {% endfor %}
 </ol>
 {% endmacro %}
 
-<div class="layout">
-  <aside class="side">
-    <div>
-      <h1>{{ p.name }}</h1>
-      <p class="role">{{ p.role }}</p>
-      <nav class="nav" aria-label="Sections">
-        {% for id, label in nav %}<a href="#{{ id }}">{{ label }}</a>{% endfor %}
-      </nav>
+<a class="skip" href="#about">Skip to content</a>
+
+<header class="top" id="top">
+  <div class="top-in">
+    <a class="brand" href="#home" aria-label="{{ p.name }} - home">
+      <span class="mark">{{ p.name[0] }}</span><span class="brand-name">{{ p.name.split()[0] }}</span>
+    </a>
+    <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <nav id="menu" class="nav" aria-label="Sections">
+      {% for id, label in nav %}{% if id != 'contact' %}<a href="#{{ id }}">{{ label }}</a>{% endif %}{% endfor %}
+      <a class="nav-cta" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="home" class="hero">
+    <div class="hero-in">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span>Available for internships &amp; collaborations</p>
+        <h1>Hi, I'm <span class="grad">{{ p.name.split()[0] }}</span>.<br>{{ p.role }}.</h1>
+        <p class="lead">{{ p.tagline }}</p>
+        <p class="cta">
+          <a class="btn btn-primary" href="#projects">View projects</a>
+          <a class="btn btn-ghost" href="#contact">Get in touch</a>
+        </p>
+        <p class="social">
+          {% for label, url in p.links %}<a href="{{ url }}" target="_blank" rel="noopener">{{ label }} <span aria-hidden="true">&#8599;</span></a>{% endfor %}
+          <a href="mailto:{{ p.email }}">Email <span aria-hidden="true">&#8599;</span></a>
+        </p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="avatar"><span>{{ p.name.split()[0][0] }}{{ p.name.split()[-1][0] }}</span></div>
+        <div class="chip c1">Python</div>
+        <div class="chip c2">Flask</div>
+        <div class="chip c3">AI-assisted</div>
+      </div>
     </div>
-    <div class="links">
-      {% for label, url in p.links %}<a href="{{ url }}" target="_blank" rel="noopener">{{ label }}</a>{% endfor %}
+    <a class="scroll" href="#about" aria-label="Scroll to About">Scroll <span aria-hidden="true">&#8595;</span></a>
+  </section>
+
+  <section id="about" class="sec">
+    <div class="wrap">
+      <p class="kicker">01 &mdash; About</p>
+      <h2 class="reveal">A little about me</h2>
+      <div class="about-grid">
+        <div>
+          {% for para in p.about %}<p class="prose reveal">{{ para }}</p>{% endfor %}
+          <p class="reveal"><a class="btn btn-primary" href="#contact">Let's work together</a></p>
+        </div>
+        <aside class="facts reveal">
+          <dl>
+            <dt>Name</dt><dd>{{ p.name }}</dd>
+            <dt>Focus</dt><dd>{{ p.role }}</dd>
+            <dt>Email</dt><dd><a href="mailto:{{ p.email }}">{{ p.email }}</a></dd>
+          </dl>
+        </aside>
+      </div>
     </div>
-  </aside>
+  </section>
 
-  <main>
-    <section id="home" class="hero">
-      <p class="lead">{{ p.tagline }}</p>
-      <p class="cta"><a class="btn" href="#projects">View projects</a> <a href="#contact">Get in touch</a></p>
-    </section>
-
-    <section id="about">
-      <h2 class="reveal">About</h2>
-      {% for para in p.about %}<p class="prose reveal">{{ para }}</p>{% endfor %}
-    </section>
-
-    <section id="skills">
-      <h2 class="reveal">Skills</h2>
+  <section id="skills" class="sec alt">
+    <div class="wrap">
+      <p class="kicker">02 &mdash; Skills</p>
+      <h2 class="reveal">What I work with</h2>
       <div class="skills">
         {% for group, names in skills.items() %}
-        <div class="reveal"><h3>{{ group }}</h3><p>{{ names | join(", ") }}</p></div>
+        <div class="card reveal">
+          <h3>{{ group }}</h3>
+          <ul class="pills">{% for n in names %}<li>{{ n }}</li>{% endfor %}</ul>
+        </div>
         {% endfor %}
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="projects">
-      <h2 class="reveal">Projects</h2>
-      {% for j in projects %}
-      <article class="proj reveal">
-        <h3>{% if j.link %}<a href="{{ j.link }}" target="_blank" rel="noopener">{{ j.title }}</a>{% else %}{{ j.title }}{% endif %}</h3>
-        <p>{{ j.summary }}</p>
-        <p class="tags">{{ j.tags | join(", ") }}</p>
-      </article>
-      {% endfor %}
-    </section>
+  <section id="projects" class="sec">
+    <div class="wrap">
+      <p class="kicker">03 &mdash; Projects</p>
+      <h2 class="reveal">Selected work</h2>
+      <div class="projects">
+        {% for j in projects %}
+        <article class="proj card reveal">
+          <span class="num">{{ '%02d' % loop.index }}</span>
+          <h3>{{ j.title }}</h3>
+          <p>{{ j.summary }}</p>
+          <ul class="pills small">{% for t in j.tags %}<li>{{ t }}</li>{% endfor %}</ul>
+          {% if j.link %}
+          <a class="proj-link" href="{{ j.link }}" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">&#8599;</span></a>
+          {% else %}
+          <span class="proj-link soon">Details coming soon</span>
+          {% endif %}
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
 
-    <section id="experience">
+  <section id="experience" class="sec alt">
+    <div class="wrap narrow">
+      <p class="kicker">04 &mdash; Experience</p>
       <h2 class="reveal">Experience</h2>
       {{ timeline(experience) }}
-    </section>
+    </div>
+  </section>
 
-    <section id="fieldwork">
+  <section id="fieldwork" class="sec">
+    <div class="wrap narrow">
+      <p class="kicker">05 &mdash; Field work</p>
       <h2 class="reveal">Field work</h2>
       {{ timeline(fieldwork) }}
-    </section>
+    </div>
+  </section>
 
-    <section id="education">
-      <h2 class="reveal">Education and certifications</h2>
+  <section id="education" class="sec alt">
+    <div class="wrap narrow">
+      <p class="kicker">06 &mdash; Education</p>
+      <h2 class="reveal">Education &amp; certifications</h2>
       {{ timeline(education) }}
-    </section>
+    </div>
+  </section>
 
-    <section id="contact">
-      <h2 class="reveal">Contact</h2>
+  <section id="contact" class="sec contact">
+    <div class="wrap">
+      <p class="kicker light">07 &mdash; Contact</p>
+      <h2 class="reveal">Let's build something together.</h2>
       <p class="prose reveal">Open to internships, collaborations and full-time roles.</p>
+      <p class="reveal"><a class="btn btn-light" href="mailto:{{ p.email }}">Email me</a></p>
       <p class="mail reveal"><a href="mailto:{{ p.email }}">{{ p.email }}</a></p>
-    </section>
+      <p class="social light reveal">
+        {% for label, url in p.links %}<a href="{{ url }}" target="_blank" rel="noopener">{{ label }} <span aria-hidden="true">&#8599;</span></a>{% endfor %}
+      </p>
+    </div>
+  </section>
+</main>
 
-    <footer>&copy; {{ year }} {{ p.name }}</footer>
-  </main>
-</div>
+<footer class="foot">
+  <div class="foot-in">
+    <p>&copy; {{ year }} {{ p.name }}</p>
+    <p class="foot-nav">{% for id, label in nav %}<a href="#{{ id }}">{{ label }}</a>{% endfor %}</p>
+  </div>
+</footer>
+
+<a class="totop" href="#home" aria-label="Back to top">&#8593;</a>
 <script src="{{ url_for('static', filename='main.js') }}"></script>
 </body>
 </html>

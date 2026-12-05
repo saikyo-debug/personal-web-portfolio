@@ -7,7 +7,7 @@ PROFILE = {
     "email": "emmanueljames.mape@sorsu.edu.ph",
     "links": [("GitHub", "https://github.com/saikyo-debug"), ("LinkedIn", "https://www.linkedin.com/")],
     "about": [
-        "Hey I am Emmanuel James L. Mape, a student vibe coder who loves to build fast and flow hard."
+        "Hey I am Emmanuel James L. Mape, a student vibe coder who loves to build fast and flow hard. "
         "I focus on bringing ideas to life through high-level design, "
         "creative problem-solving, and AI-assisted workflows.",
     ],
@@ -24,7 +24,7 @@ PROJECTS = [
     {"title": "Personal Web Portfolio", "link": "https://github.com/saikyo-debug/personal-web-portfolio",
      "summary": "a unique online personal portfolio.",
      "tags": ["Python", "Flask", "SQLite"]},
-    {"title": "Project name two", "link": "https://github.com/",
+    {"title": "Project name two", "link": "",
      "summary": "Describe the problem you solved and your specific contribution.",
      "tags": ["JavaScript", "API", "Responsive design"]},
     {"title": "Project name three", "link": "",
